@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚥 Sinais Do Lucro 🛫</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #000000;
+            --card-bg: #1a1510; 
+            --text-gold: #c3a175; 
+            --signal-pink: #d92d7b;
+            --signal-blue: #0277bd;
+            --signal-purple: #8e24aa;
+            --whatsapp-green: #25D366; 
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+            padding-bottom: 120px;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .main-title {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff, var(--text-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .signal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .signal-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .time-box {
+            background-color: #2b221a;
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 8px;
+        }
+
+        .signal-time {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-gold);
+            margin: 0;
+        }
+
+        .signal-info {
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .signal-card.azul .signal-info { background-color: var(--signal-blue); }
+        .signal-card.roxo .signal-info { background-color: var(--signal-purple); }
+        .signal-card.rosa .signal-info { background-color: var(--signal-pink); }
+
+        .signal-type { font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        .signal-mult { font-size: 14px; }
+
+        .protection-box {
+            font-size: 9px;
+            color: #a0a0a0;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 6px;
+        }
+        .protection-val {
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+
+        #alert-bubble {
+            position: fixed;
+            bottom: -250px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            max-width: 320px;
+            background: #fff;
+            color: #000;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.9);
+            z-index: 2000;
+            text-align: center;
+            transition: bottom 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #alert-bubble.active { bottom: 90px; }
+        .bubble-msg { font-size: 12px; font-weight: 800; margin-bottom: 10px; display: block; color: #000; }
+        .btn-bubble {
+            background: #000; color: #fff; border: none; padding: 10px; border-radius: 10px;
+            font-weight: 900; font-size: 11px; text-transform: uppercase; width: 100%; cursor: pointer;
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, #f7ce00, #e2bb00);
+            color: #000; border: none; width: 100%; padding: 18px; border-radius: 12px;
+            font-weight: 800; font-size: 15px; cursor: pointer; text-transform: uppercase;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px; right: 20px; background-color: var(--whatsapp-green);
+            color: #FFF; border-radius: 50px; padding: 12px 18px; font-weight: 700;
+            z-index: 1000; display: flex; align-items: center; text-decoration: none; font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1 class="main-title">🚥 Sinais Do Lucro 🛫</h1>
+    
+    <div id="signal-grid" class="signal-grid"></div>
+
+    <a href="https://www.megagamelive.com/affiliates/?btag=2271179" target="_blank" style="text-decoration: none;">
+        <button class="btn-main">ENTRAR NO TERMINAL AGORA</button>
+    </a>
+</div>
+
+<div id="alert-bubble">
+    <span class="bubble-msg">⚠️ OS SINAIS SÓ FUNCIONAM NESTA CASA! CRIE SUA CONTA AGORA:</span>
+    <a href="https://www.megagamelive.com/affiliates/?btag=2271179" target="_blank" style="text-decoration: none;">
+        <button class="btn-bubble">CRIAR CONTA AGORA</button>
+    </a>
+</div>
+
+<a href="https://chat.whatsapp.com/I8Jx8KVPTwlF1xYDGCl6pS?mode=gi_t" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp" style="margin-right:8px; font-size:18px;"></i>
+    <span>GRUPO VIP</span>
+</a>
+
+<script>
+    function generateSignals() {
+        const grid = document.getElementById('signal-grid');
+        const now = new Date();
+        grid.innerHTML = '';
+        
+        for (let i = 0; i < 8; i++) {
+            let rand = Math.random() * 100;
+            let type, colorName, icon, mult, prot;
+
+            if (rand <= 44) { 
+                type = 'azul'; colorName = 'Azul'; icon = '💙';
+                let val = parseFloat((Math.random() * (1.99 - 1.30) + 1.30).toFixed(2));
+                mult = val.toFixed(2) + 'X';
+                let protVal = (val - (Math.random() * 0.2 + 0.1)).toFixed(2);
+                prot = (protVal < 1.10 ? "1.10" : protVal) + 'X'; 
+            } else if (rand <= 82) { 
+                type = 'roxo'; colorName = 'Roxo'; icon = '💜';
+                mult = (Math.random() * (9.99 - 2.00) + 2.00).toFixed(2) + 'X';
+                prot = '2.00X'; 
+            } else { 
+                type = 'rosa'; colorName = 'Rosa'; icon = '🌹';
+                mult = (Math.random() * (35.00 - 10.00) + 10.00).toFixed(2) + 'X';
+                prot = '8.00X'; 
+            }
+
+            const sigTime = new Date(now.getTime() + (i * 120000) + (Math.random() * 45000));
+            const timeStr = sigTime.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            
+            grid.innerHTML += `
+                <div class="signal-card ${type}">
+                    <div class="time-box"><p class="signal-time">${timeStr}</p></div>
+                    <div class="signal-info">
+                        <div class="signal-type">${icon} ${colorName}</div>
+                        <div class="signal-mult">${mult}</div>
+                    </div>
+                    <div class="protection-box">
+                        PROTEÇÃO: <span class="protection-val">${prot}</span>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    function startBubbleLoop() {
+        const bubble = document.getElementById('alert-bubble');
+        setInterval(() => {
+            bubble.classList.add('active');
+            setTimeout(() => { 
+                bubble.classList.remove('active'); 
+            }, 7000); 
+        }, 15000);
+    }
+
+    generateSignals();
+    startBubbleLoop();
+    setInterval(generateSignals, 60000);
+</script>
+
+</body>
+</html>
